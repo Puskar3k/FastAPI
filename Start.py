@@ -10,7 +10,7 @@ class Item(BaseModel):
     status: bool
 
 # POST endpoint
-@app.get("/test/")
+@app.get("/items/")
 def testfunc():
     return {"How does": "this message appear"}
 @app.post("/items/")
