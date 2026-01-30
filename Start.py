@@ -7,6 +7,7 @@ app = FastAPI()
 class Item(BaseModel):
     name: str
     price: float
+    status: bool
 
 # POST endpoint
 @app.get("/test/")
@@ -15,4 +16,4 @@ def testfunc():
 @app.post("/items/")
 def create_item(item: Item):
     # item is automatically parsed from JSON in the request body
-    return {"message": f"Item '{item.name}' with price {item.price} created!"}
+    return {"message": f"Item '{item.name}' with price {item.price} and status '{item.status}' created!"}
