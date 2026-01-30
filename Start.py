@@ -1,7 +1,18 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/")
-def read_root():
-    return {"message": "Hello, FastAPI!"}
+# Define a model for the data you expect
+class Item(BaseModel):
+    name: str
+    price: float
+
+# POST endpoint
+@app.get("/test/")
+def testfunc():
+    return {"How does": "this message appear"}
+@app.post("/items/")
+def create_item(item: Item):
+    # item is automatically parsed from JSON in the request body
+    return {"message": f"Item '{item.name}' with price {item.price} created!"}
