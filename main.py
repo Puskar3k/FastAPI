@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from models import Product
+from database import Session,engine
+import database_models
+
 app = FastAPI()
+
+database_models.Base.metadata.create_all(bind=engine)
 
 Products=[
     Product(id=1, name="Laptop", description="A high-performance laptop", price=999.99, quantity=10),
@@ -11,6 +16,10 @@ Products=[
 
 @app.get("/products/")
 def get_all_products():
+    #db conection
+    db = Session()
+    db.query(Product)
+    #query
     return Products
 
 @app.get("/product/{id}")
