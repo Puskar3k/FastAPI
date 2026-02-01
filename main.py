@@ -18,7 +18,7 @@ Products=[
 def get_all_products():
     #db conection
     db = Session()
-    db.query(Product)
+    db.query()
     #query
     return Products
 
