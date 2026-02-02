@@ -37,30 +37,38 @@ def get_all_products(db : Session = Depends(get_db)):
     return db_products
 
 @app.get("/product/{id}")
-def get_product_by_id(id:int):
-  for product in Products:
-    if product.id == id:
-      return product
-  return {"error": "Product not found"}
+def get_product_by_id(id:int,db : Session = Depends(get_db)):
+  db_product = db.query(database_models.Product).filter(database_models.Product.id==id).first()
+  if db_product:
+    return db_product
+  else:
+    return {"error": "Product not found"}
 
 @app.post("/product/")
-def add_product(product: Product):
-    Products.append(product)
+def add_product(product: Product, db : Session = Depends(get_db)):
+    db.add(database_models.Product(**product.model_dump()))
+    db.commit()
     return product
 
 @app.put('/product')
-def update_product(id: int, product: Product):
-    for i in range(len(Products)):
-        if Products[i].id == id:
-            Products[i] = product
-            return "product successfully updated"  
+def update_product(id: int, product: Product,db : Session = Depends(get_db)):
+  db_product = db.query(database_models.Product).filter(database_models.Product.id==id).first()
+  if db_product:
+    db_product.name=product.name # type: ignore
+    db_product.description = product.description # type: ignore
+    db_product.price=product.price # type: ignore
+    db_product.quantity=product.quantity # type: ignore
+    db.commit()
+    return "product updated"
+  else:   
     return "product wasn't found"
 
 @app.delete('/product/{id}')
-def delete_product(id: int):
-  for i in range(len(Products)):
-    if Products[i].id==id:
-      del Products[i]
-      return "product deleted"
-
-  return "product wasnt found"
+def delete_product(id: int,db : Session = Depends(get_db)):
+  db_product = db.query(database_models.Product).filter(database_models.Product.id==id).first()
+  if db_product:
+    db.delete(db_product)
+    db.commit()
+    return "product deleted"
+  else:
+    return "product wasnt found"
