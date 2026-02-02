@@ -1,6 +1,6 @@
 from fastapi import FastAPI,Depends
 from models import Product
-from database import Session,engine
+from database import Session_local,engine
 import database_models
 from sqlalchemy.orm import Session
 
@@ -16,14 +16,14 @@ Products=[
 ]
 
 def get_db():
-  db=Session()
+  db=Session_local()
   try:
     yield db
   finally:
     db.close()
 
 def init_db():
-  db=Session()
+  db=Session_local()
   count= db.query(database_models.Product).count()
   if count==0:
     for product in Products:
